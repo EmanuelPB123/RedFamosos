@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red de Famosos Argentinos | Visualización Interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1 class="title">
+        <span class="title-primary">Red de</span>
+        <span class="title-secondary">Famosos</span>
+      </h1>
+      <p class="subtitle">Explora las conexiones familiares y sentimentales</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar celebridad..." class="search-input">
+        <button id="searchBtn" class="search-btn">🔍</button>
+      </div>
+      <div class="filter-group">
+        <select id="relationFilter" class="filter-select">
+          <option value="all">Todas las relaciones</option>
+          <option value="spouse">Cónyuges</option>
+          <option value="ex-spouse">Ex-cónyuges</option>
+          <option value="partner">Parejas</option>
+          <option value="child">Hijos/as</option>
+          <option value="parent">Padres/Madres</option>
+          <option value="sibling">Hermanos/as</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select id="relevance-filter" class="filter-select">
+            <option value="none">Sin filtro de popularidad</option>
+            <option value="popular">Más populares</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="countryFilter" class="control-label">País:</label>
+        <select id="countryFilter" class="filter-select">
+          <option value="Q414" selected>Argentina</option>
+          <option value="Q29">España</option>
+          <option value="Q30">EE.UU.</option>
+          <option value="Q38">Italia</option>
+          <option value="Q145">Reino Unido</option>
+          <option value="Q142">Francia</option>
+          <option value="Q96">México</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="limitInput" class="control-label">Personas:</label>
+        <input type="number" id="limitInput" class="limit-input" value="200" min="50" max="500" step="50">
+        <button id="reloadBtn" class="reload-btn">Actualizar</button>
+      </div>
+      <button id="resetBtn" class="reset-btn">Reiniciar</button>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-label">Personas en el gráfico:</span>
+        <span id="node-count" class="stat-value">0</span>
+      </div>
+    </div>
+
+    <div class="network-container">
+      <div id="network"></div>
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Cargando datos de Wikidata...</p>
+      </div>
+    </div>
+
+    <div id="info-panel" class="info-panel hidden">
+      <button class="close-btn" id="close-info-btn">×</button>
+      <div id="info-content"></div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "vis-network": "https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
